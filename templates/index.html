@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ космических запусков</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1 class="text-center">🚀 Анализ космических запусков</h1>
+            <p class="text-center lead">Статистика успешности космических миссий за период 1957 - 2020 годов</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Основная статистика -->
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <h3>{{ total_launches }}</h3>
+                    <p>Всего запусков</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <h3>{{ successful_launches }}</h3>
+                    <p>Успешных запусков</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <h3>{{ failed_launches }}</h3>
+                    <p>Неуспешных запусков</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <h3>{{ success_rate }}%</h3>
+                    <p>Процент успешности</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Графики -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h4 class="text-center">Запуски по годам</h4>
+                    <img src="data:image/png;base64,{{ launches_chart }}" class="img-fluid" alt="Запуски по годам">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h4 class="text-center">Успешность запусков</h4>
+                    <img src="data:image/png;base64,{{ success_pie }}" class="img-fluid" alt="Успешность запусков">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h4 class="text-center">Запуски по странам</h4>
+                    <img src="data:image/png;base64,{{ countries_chart }}" class="img-fluid" alt="Запуски по странам">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h4 class="text-center">Топ ракет-носителей</h4>
+                    <img src="data:image/png;base64,{{ rockets_chart }}" class="img-fluid" alt="Топ ракет">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="chart-container">
+                    <h4 class="text-center">Успешность по годам</h4>
+                    <img src="data:image/png;base64,{{ yearly_success_chart }}" class="img-fluid" alt="Успешность по годам">
+                </div>
+            </div>
+        </div>
+
+        <!-- Дополнительная статистика -->
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Топ-5 космодромов</h5>
+                        <ul class="list-group list-group-flush">
+                            {% for location, count in top_locations.items() %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                {{ location }}
+                                <span class="badge bg-primary rounded-pill">{{ count }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Общая статистика</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Период данных:</strong> 1957 - 2020 годы</p>
+                                <p><strong>Уникальных ракет-носителей:</strong> {{ unique_rockets }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Космических компаний:</strong> {{ unique_companies }}</p>
+                                <p><strong>Космодромов:</strong> {{ unique_locations }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <p>Анализ космических запусков &copy; 2026</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
